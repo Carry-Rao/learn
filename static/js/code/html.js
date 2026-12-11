@@ -1,4 +1,7 @@
 export default [
-  { reg: /(["'])[^"']*?\1/g, type: 'string' },
-  { reg: /\b(div|span|p|a|ul|li|input|button|body|head|html|script|style)\b/g, type: 'keyword' }
+  { reg: /<!--[\s\S]*?-->/g, type: "comment" },
+  { reg: /<!DOCTYPE[^>]*>/gi, type: "comment" },
+  { reg: /<\/?[a-zA-Z][\w:-]*/g, type: "tag" },
+  { reg: /\b[\w:-]+(?=\s*=)/g, type: "attr" },
+  { reg: /(["'])(?:(?!\1)[^\\\n]|\\.)*?\1/g, type: "string" }
 ];

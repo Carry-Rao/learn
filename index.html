@@ -3,22 +3,82 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Learn</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <meta name="description" content="Learn · C++ 与 Linux 内核学习笔记，从语言基础到内核驱动，系统化地学习。">
+  <meta name="theme-color" content="#f5f6fb">
+  <title>Learn · C++ 与 Linux 内核学习笔记</title>
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem('learn-theme');
+        const theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.dataset.theme = theme;
+        const meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.content = theme === 'dark' ? '#0a0c12' : '#f5f6fb';
+      } catch {
+        document.documentElement.dataset.theme = 'light';
+      }
+    })();
+  </script>
+  <style>
+    /* Text fallbacks, overridden by the Font Awesome stylesheet when it loads. */
+    i[class*="fa-"]::before { font-style: normal; }
+    .fa-book-open::before { content: "▤"; }
+    .fa-code::before { content: "</>"; }
+    .fa-microchip::before { content: "▣"; }
+    .fa-seedling::before { content: "❖"; }
+    .fa-cubes::before { content: "▦"; }
+    .fa-object-group::before { content: "◈"; }
+    .fa-layer-group::before { content: "≣"; }
+    .fa-gears::before { content: "⚙\FE0E"; }
+    .fa-terminal::before { content: ">_"; }
+    .fa-house::before { content: "⌂"; }
+    .fa-arrow-right::before { content: "→"; }
+    .fa-arrow-left::before { content: "←"; }
+    .fa-clock::before { content: "◷"; }
+    .fa-file-lines::before { content: "☰"; }
+    .fa-copy::before { content: "❐"; }
+    .fa-compass::before { content: "✧"; }
+    .fa-github::before { content: ""; }
+  </style>
+  <link rel="stylesheet" href="/static/vendor/fontawesome/css/all.min.css">
   <link rel="stylesheet" href="/static/css/style.css">
 </head>
 <body>
-  <header>
-    <div style="display:flex;align-items:center;gap:16px;flex:1">
-      <h1>Learn</h1>
-      <span class="header-desc">C++ 编程学习教程</span>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/" data-home>
+        <span class="brand-mark"><i class="fa-solid fa-book-open"></i></span>
+        <span class="brand-text">
+          <strong>Learn</strong>
+          <small>C++ &amp; Linux Kernel</small>
+        </span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="分类导航"></nav>
+      <div class="header-actions">
+        <a id="github-btn" href="https://github.com/Carry-Rao/learn" target="_blank" rel="noopener" class="icon-link" title="在 GitHub 上查看">
+          <i class="fa-brands fa-github"></i><span>GitHub</span>
+        </a>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="切换深浅色模式">
+          <span class="theme-glyph" aria-hidden="true">☾</span>
+        </button>
+      </div>
     </div>
-    <a id="github-btn" href="https://github.com/Carry-Rao/learn" target="_blank" class="github-btn" title="在 GitHub 上添加/编辑">
-      <i class="fa-brands fa-github"></i> 编辑
-    </a>
+    <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
   </header>
-  <div id="breadcrumb" class="breadcrumb"></div>
-  <div id="app"></div>
+
+  <main class="page">
+    <nav id="breadcrumb" class="breadcrumb" aria-label="面包屑"></nav>
+    <div id="app"></div>
+  </main>
+
+  <footer class="site-footer">
+    <span>Learn · 持续更新的 C++ 与 Linux 内核笔记</span>
+    <span class="dot">·</span>
+    <a href="https://github.com/Carry-Rao/learn" target="_blank" rel="noopener">GitHub</a>
+    <span class="dot">·</span>
+    <span>Built with Markdown</span>
+  </footer>
+
   <script type="module">
     import { init } from '/static/js/learn.js';
     init();

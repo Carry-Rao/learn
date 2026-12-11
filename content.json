@@ -3,10 +3,14 @@
         {
             "name": "C++",
             "slug": "cpp",
+            "icon": "fa-code",
+            "desc": "从语法基础到现代 C++，把语言核心、标准库与编译期编程一次学透。",
             "columns": [
                 {
                     "name": "基础入门",
                     "slug": "basic",
+                    "icon": "fa-seedling",
+                    "desc": "变量、控制流、函数、数组与指针，打好扎实的语言基础。",
                     "articles": [
                         "01-hello-world",
                         "02-variables",
@@ -25,6 +29,8 @@
                 {
                     "name": "核心基础",
                     "slug": "core",
+                    "icon": "fa-cubes",
+                    "desc": "值类别、引用、模板、RAII、移动语义与异常处理。",
                     "articles": [
                         "01-lvalue-rvalue",
                         "02-references",
@@ -45,6 +51,8 @@
                 {
                     "name": "面向对象",
                     "slug": "oop",
+                    "icon": "fa-object-group",
+                    "desc": "继承、多态与封装：理解面向对象的设计取舍。",
                     "articles": [
                         "01-inheritance",
                         "02-polymorphism",
@@ -54,6 +62,8 @@
                 {
                     "name": "标准库",
                     "slug": "stl",
+                    "icon": "fa-layer-group",
+                    "desc": "容器、算法、迭代器、并发、文件系统与时间库。",
                     "articles": [
                         "01-vector",
                         "02-array",
@@ -72,6 +82,8 @@
                 {
                     "name": "编译期编程",
                     "slug": "compile-time",
+                    "icon": "fa-gears",
+                    "desc": "constexpr、类型萃取、decltype 与模板元编程。",
                     "articles": [
                         "01-constexpr",
                         "02-consteval-constinit",
@@ -87,10 +99,14 @@
         {
             "name": "Linux 内核模块",
             "slug": "lkm",
+            "icon": "fa-microchip",
+            "desc": "从第一个内核模块开始，逐步深入字符设备、中断、并发、DMA 与调试。",
             "columns": [
                 {
                     "name": "指南",
                     "slug": "guide",
+                    "icon": "fa-terminal",
+                    "desc": "从环境准备到驱动开发，覆盖内核模块的常用 API 与实践。",
                     "articles": [
                         "01-intro",
                         "02-hello-module",

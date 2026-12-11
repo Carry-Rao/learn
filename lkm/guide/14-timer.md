@@ -382,7 +382,6 @@ hrtimer_cancel(&my_hrtimer);
 
 #### 函数签名
 
-```c
 
 ```c
 int hrtimer_try_to_cancel(struct hrtimer *timer);
@@ -1111,8 +1110,6 @@ struct delayed_work {
 #### 函数签名
 
 ```c
-
-```c
 bool queue_delayed_work(struct workqueue_struct *wq,
                         struct delayed_work *dwork,
                         unsigned long delay);
@@ -1218,8 +1215,6 @@ mod_delayed_work(my_wq, &my_dwork, HZ * 2);
 向前推进高精度定时器的过期时间。
 
 #### 函数签名
-
-```c
 
 ```c
 u64 hrtimer_forward(struct hrtimer *timer, ktime_t now, ktime_t interval);

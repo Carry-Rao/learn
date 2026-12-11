@@ -205,7 +205,7 @@ void list_all_processes(void)
 **返回值**: 无（宏）
 
 **使用示例**:
-```c>
+```c
 #include <linux/sched.h>
 
 void list_thread_group(pid_t tgid)
@@ -257,7 +257,7 @@ void set_task_comm(struct task_struct *tsk, const char *buf);
 **返回值**: 无
 
 **使用示例**:
-```c>
+```c
 #include <linux/sched.h>
 
 void get_process_name(struct task_struct *task)
@@ -328,7 +328,7 @@ pid_t task_tgid_vnr(struct task_struct *tsk);
 - `pid_t` - 虚拟 TGID 号
 
 **使用示例**:
-```c>
+```c
 #include <linux/sched.h>
 
 void show_tgid_info(struct task_struct *task)
@@ -363,7 +363,7 @@ gid_t from_kgid_munged(struct user_namespace *to, kgid_t kgid);
 - `uid_t` / `gid_t` - 用户命名空间中的 UID/GID
 
 **使用示例**:
-```c>
+```c
 #include <linux/cred.h>
 #include <linux/user_namespace.h>
 
@@ -412,7 +412,7 @@ struct cgroup *task_cgroup(struct task_struct *task, int subsys_id);
 - `struct cgroup *` - 进程所属的 cgroup
 
 **使用示例**:
-```c>
+```c
 #include <linux/sched.h>
 #include <linux/cgroup.h>
 
@@ -452,7 +452,7 @@ void put_task_struct(struct task_struct *tsk);
 **返回值**: 无
 
 **使用示例**:
-```c>
+```c
 #include <linux/sched.h>
 
 void safe_process_access(void)
@@ -499,7 +499,7 @@ void put_pid(struct pid *pid);
 - `put_pid`: 无
 
 **使用示例**:
-```c>
+```c
 #include <linux/pid.h>
 #include <linux/sched.h>
 
@@ -552,7 +552,7 @@ static inline unsigned int task_state_index(struct task_struct *tsk)
 - `unsigned int` - 进程状态索引（0-7）
 
 **使用示例**:
-```c>
+```c
 #include <linux/sched.h>
 
 void show_process_state(struct task_struct *task)
@@ -621,7 +621,7 @@ static inline bool is_kthread(struct task_struct *task);
 - `bool` - true 表示是内核线程
 
 **使用示例**:
-```c>
+```c
 #include <linux/sched.h>
 
 void identify_thread_type(struct task_struct *task)
@@ -654,7 +654,7 @@ static inline bool is_percpu_thread(struct task_struct *task);
 - `bool` - true 表示是 per-CPU 线程
 
 **使用示例**:
-```c>
+```c
 #include <linux/sched.h>
 
 void check_percpu_thread(struct task_struct *task)
@@ -689,7 +689,7 @@ void put_task_mm(struct mm_struct *mm);
 - `get_task_mm`: 返回 mm_struct 指针，内核线程返回 NULL
 
 **使用示例**:
-```c>
+```c
 #include <linux/sched.h>
 #include <linux/mm.h>
 
@@ -730,7 +730,7 @@ void mmput(struct mm_struct *mm);
 **返回值**: 无
 
 **使用示例**:
-```c>
+```c
 #include <linux/sched.h>
 #include <linux/mm.h>
 
@@ -776,7 +776,7 @@ int access_process_vm(struct task_struct *tsk, unsigned long addr,
 - `int` - 实际读写的字节数，失败返回负错误码
 
 **使用示例**:
-```c>
+```c
 #include <linux/sched.h>
 #include <linux/mm.h>
 
@@ -834,7 +834,7 @@ struct pid_namespace *task_active_pid_ns(struct task_struct *tsk);
 - `struct pid_namespace *` - 进程活跃的 PID 命名空间
 
 **使用示例**:
-```c>
+```c
 #include <linux/sched.h>
 #include <linux/pid_namespace.h>
 
@@ -870,7 +870,7 @@ struct pid_namespace *ns_of_pid(struct pid *pid);
 - `struct pid_namespace *` - PID 所属的命名空间
 
 **使用示例**:
-```c>
+```c
 #include <linux/pid.h>
 #include <linux/pid_namespace.h>
 
@@ -908,7 +908,7 @@ struct pid *find_get_pid(pid_t nr);
 - `struct pid *` - 找到的 PID 结构体，未找到返回 NULL
 
 **使用示例**:
-```c>
+```c
 #include <linux/pid.h>
 
 void lookup_pid(pid_t pid_nr)
@@ -946,7 +946,7 @@ pid_t task_ns_pid(struct task_struct *task, int level);
 - `pid_t` - 指定命名空间中的 PID 号
 
 **使用示例**:
-```c>
+```c
 #include <linux/sched.h>
 #include <linux/pid.h>
 
@@ -984,7 +984,7 @@ int send_sig_info(int sig, struct kernel_siginfo *info, struct task_struct *task
 - `int` - 0 成功，负错误码失败
 
 **使用示例**:
-```c>
+```c
 #include <linux/sched/signal.h>
 #include <linux/signal.h>
 
@@ -1029,7 +1029,7 @@ int force_sig_info(int sig, struct kernel_siginfo *info, struct task_struct *tas
 - `int` - 0 成功，负错误码失败
 
 **使用示例**:
-```c>
+```c
 #include <linux/sched/signal.h>
 
 void force_kill_process(struct task_struct *task)
@@ -1072,7 +1072,7 @@ struct sigaction {
 ```
 
 **使用示例**:
-```c>
+```c
 #include <linux/signal.h>
 #include <linux/sched/signal.h>
 
@@ -1113,7 +1113,7 @@ int dequeue_signal(struct task_struct *task, sigset_t *mask, struct kernel_sigin
 - `int` - 取出的信号编号，0 表示没有信号
 
 **使用示例**:
-```c>
+```c
 #include <linux/sched/signal.h>
 #include <linux/signal.h>
 
@@ -1155,7 +1155,7 @@ int sigprocmask(int how, const sigset_t *set, sigset_t *oldset);
 - `int` - 0 成功，负错误码失败
 
 **使用示例**:
-```c>
+```c
 #include <linux/signal.h>
 
 void block_signals_example(void)
@@ -1200,7 +1200,7 @@ int sched_setscheduler(struct task_struct *p, int policy, struct sched_param *pa
 - `int` - 0 成功，负错误码失败
 
 **使用示例**:
-```c>
+```c
 #include <linux/sched.h>
 
 int set_realtime_policy(struct task_struct *task, int priority)
@@ -1239,7 +1239,7 @@ int set_user_nice(struct task_struct *p, long nice);
 - `int` - 0 成功，负错误码失败
 
 **使用示例**:
-```c>
+```c
 #include <linux/sched.h>
 
 void boost_process_priority(struct task_struct *task)
@@ -1275,7 +1275,7 @@ int sched_set_fifo(struct task_struct *p);
 - `int` - 0 成功，负错误码失败
 
 **使用示例**:
-```c>
+```c
 #include <linux/sched.h>
 
 int make_realtime(struct task_struct *task)
@@ -1313,7 +1313,7 @@ int sched_set_normal(struct task_struct *p, int nice);
 - `int` - 0 成功，负错误码失败
 
 **使用示例**:
-```c>
+```c
 #include <linux/sched.h>
 
 void demote_to_normal(struct task_struct *task)
@@ -1354,7 +1354,7 @@ struct task_struct *kthread_create(int (*threadfn)(void *data),
 - `struct task_struct *` - 创建的内核线程，失败返回 ERR_PTR
 
 **使用示例**:
-```c>
+```c
 #include <linux/kthread.h>
 #include <linux/delay.h>
 
@@ -1411,7 +1411,7 @@ struct task_struct *kthread_run(int (*threadfn)(void *data),
 - `struct task_struct *` - 创建并启动的内核线程，失败返回 ERR_PTR
 
 **使用示例**:
-```c>
+```c
 #include <linux/kthread.h>
 
 static int worker_thread(void *data)
@@ -1457,7 +1457,7 @@ int kthread_stop(struct task_struct *k);
 - `int` - 线程函数的返回值
 
 **使用示例**:
-```c>
+```c
 #include <linux/kthread.h>
 
 void stop_worker_thread(struct task_struct *worker)
@@ -1486,7 +1486,7 @@ int kthread_should_stop(void);
 - `int` - 非零表示应该停止
 
 **使用示例**:
-```c>
+```c
 #include <linux/kthread.h>
 
 static int monitored_thread(void *data)
@@ -1521,7 +1521,7 @@ void kthread_unpark(struct task_struct *k);
 **返回值**: 无
 
 **使用示例**:
-```c>
+```c
 #include <linux/kthread.h>
 
 void pause_and_resume_thread(struct task_struct *kthread)
@@ -1559,7 +1559,7 @@ void __noreturn do_exit(long code);
 **返回值**: 无（函数不会返回）
 
 **使用示例**:
-```c>
+```c
 #include <linux/sched.h>
 
 void fatal_error_handler(void)
@@ -1589,7 +1589,7 @@ int wait_task_zombie(struct wait_opts *wo);
 - `int` - 0 成功，负错误码失败
 
 **使用示例**:
-```c>
+```c
 #include <linux/sched.h>
 #include <linux/wait.h>
 
@@ -1630,7 +1630,7 @@ wait_event_interruptible_timeout(wq_head, condition, timeout)
 **返回值**: 无（wait_event）或剩余时间（带 timeout 版本）
 
 **使用示例**:
-```c>
+```c
 #include <linux/wait.h>
 #include <linux/sched.h>
 
@@ -1693,7 +1693,7 @@ struct cred *__cred_alloc_blank(int flags, gfp_t gfp);
 - `struct cred *` - 分配的凭证结构体，失败返回 NULL
 
 **使用示例**:
-```c>
+```c
 #include <linux/cred.h>
 
 struct cred *allocate_blank_creds(void)
@@ -1727,7 +1727,7 @@ struct cred *prepare_creds(void);
 - `struct cred *` - 新的凭证结构体，失败返回 NULL
 
 **使用示例**:
-```c>
+```c
 #include <linux/cred.h>
 
 int modify_current_creds(void)
@@ -1774,7 +1774,7 @@ int commit_creds(struct cred *new);
 - `int` - 0 成功，负错误码失败
 
 **使用示例**:
-```c>
+```c
 #include <linux/cred.h>
 
 void switch_user_identity(uid_t new_uid)
@@ -1811,7 +1811,7 @@ const struct cred *current_cred(void);
 - `const struct cred *` - 当前凭证的常量指针
 
 **使用示例**:
-```c>
+```c
 #include <linux/cred.h>
 
 void show_current_credentials(void)
@@ -1846,7 +1846,7 @@ const struct cred *__task_cred(struct task_struct *task);
 - `const struct cred *` - 进程凭证的常量指针
 
 **使用示例**:
-```c>
+```c
 #include <linux/cred.h>
 #include <linux/sched.h>
 
